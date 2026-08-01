@@ -1,7 +1,8 @@
 import {
  BrowserRouter,
  Routes,
- Route
+ Route,
+ Navigate
 } from "react-router-dom";
 
 
@@ -10,6 +11,8 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 
 import ProtectedRoute from "./components/ProtectedRoute";
+
+
 function App(){
 
 return (
@@ -17,6 +20,12 @@ return (
 <BrowserRouter>
 
 <Routes>
+
+<Route
+  path="/"
+  element={<Navigate to="/login" />}
+/>
+
 
 <Route
 path="/login"
@@ -31,13 +40,14 @@ element={<Register />}
 
 
 <Route
-  path="/dashboard"
-  element={
-    <ProtectedRoute>
-      <Dashboard />
-    </ProtectedRoute>
-  }
+path="/dashboard"
+element={
+  <ProtectedRoute>
+    <Dashboard />
+  </ProtectedRoute>
+}
 />
+
 
 </Routes>
 
